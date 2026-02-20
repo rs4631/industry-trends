@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aspen Dental — Trend Intelligence Brief 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #122040;
+    --accent: #00c2a8;
+    --accent2: #f5a623;
+    --accent3: #e8445a;
+    --light: #f0f4f8;
+    --text: #c9d6e8;
+    --text-dim: #6a7f9e;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(0,194,168,0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0a1628 0%, #0f2347 50%, #0a1e3d 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,194,168,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 20%;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  header h1 span { color: var(--accent); }
+  .header-sub {
+    color: var(--text-dim);
+    font-size: 14px;
+    max-width: 600px;
+    margin-bottom: 1.75rem;
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    background: rgba(0,194,168,0.1);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.3rem 0.9rem;
+    font-size: 12px;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* NAV TABS */
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    background: var(--navy-mid);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 0.85rem 1.4rem;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(0,194,168,0.05); }
+
+  /* MAIN */
+  main { padding: 2rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+
+  .section { display: none; animation: fadeIn 0.35s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+  .section-desc {
+    color: var(--text-dim);
+    font-size: 13px;
+    margin-bottom: 2rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* TREND CARDS */
+  .trend-grid { display: grid; gap: 1.25rem; }
+  .trend-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .trend-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--card-accent, var(--accent));
+    border-radius: 3px 0 0 3px;
+  }
+  .trend-card:hover {
+    border-color: rgba(0,194,168,0.25);
+    background: rgba(255,255,255,0.06);
+    transform: translateX(3px);
+  }
+  .trend-card.expanded { border-color: rgba(0,194,168,0.3); background: rgba(0,194,168,0.04); }
+
+  .trend-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .trend-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--card-accent, var(--accent));
+    margin-bottom: 0.25rem;
+  }
+  .trend-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .impact-badge {
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1rem;
+    border: 2px solid var(--card-accent, var(--accent));
+    color: var(--card-accent, var(--accent));
+  }
+  .trend-summary { color: var(--text); font-size: 14px; margin-bottom: 0.5rem; }
+  .trend-detail { display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.07); }
+  .trend-card.expanded .trend-detail { display: block; }
+
+  .detail-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+  .detail-box {
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+  }
+  .detail-box-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.4rem;
+  }
+  .detail-box-value { font-size: 13px; color: var(--text); }
+  .detail-box-value.highlight { color: var(--accent); font-weight: 600; }
+  .detail-box-value.warn { color: var(--accent2); }
+  .detail-box-value.risk { color: var(--accent3); }
+
+  .timeline-chip {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 12px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    background: rgba(0,194,168,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(0,194,168,0.25);
+    margin-right: 0.4rem;
+    margin-bottom: 0.3rem;
+  }
+  .timeline-chip.mid { background: rgba(245,166,35,0.12); color: var(--accent2); border-color: rgba(245,166,35,0.25); }
+  .timeline-chip.long { background: rgba(120,80,220,0.12); color: #b09fe8; border-color: rgba(120,80,220,0.25); }
+
+  /* IMPACT BAR */
+  .impact-bar-wrap { margin: 0.5rem 0; }
+  .impact-bar-label { font-size: 12px; color: var(--text-dim); margin-bottom: 0.25rem; }
+  .impact-bar {
+    height: 6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .impact-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), #00e8c8);
+    transition: width 1s ease;
+  }
+
+  /* INVESTMENT / SIGNALS SECTION */
+  .signal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .signal-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+  .signal-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .signal-title { font-family: 'DM Sans', sans-serif; font-weight: 600; color: #fff; margin-bottom: 0.4rem; }
+  .signal-text { font-size: 13px; color: var(--text-dim); }
+
+  /* REGULATORY TABLE */
+  .reg-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .reg-table th {
+    text-align: left;
+    padding: 0.65rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .reg-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+  }
+  .reg-table tr:last-child td { border-bottom: none; }
+  .reg-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .status-pill {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 10px;
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+  }
+  .status-enacted { background: rgba(0,194,168,0.15); color: var(--accent); }
+  .status-active { background: rgba(245,166,35,0.15); color: var(--accent2); }
+  .status-watch { background: rgba(232,68,90,0.15); color: var(--accent3); }
+
+  /* SO WHAT */
+  .sowhat-list { list-style: none; }
+  .sowhat-list li {
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 0.75rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .sowhat-num {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(0,194,168,0.15);
+    border: 1px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+  }
+  .sowhat-content strong { color: #fff; display: block; margin-bottom: 0.2rem; }
+  .sowhat-content { font-size: 14px; color: var(--text); }
+
+  /* EXPAND HINT */
+  .expand-hint {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 0.5rem;
+    letter-spacing: 0.1em;
+  }
+  .trend-card.expanded .expand-hint { display: none; }
+
+  .chevron {
+    display: inline-block;
+    transition: transform 0.25s;
+    color: var(--text-dim);
+    font-size: 16px;
+    margin-left: auto;
+  }
+  .trend-card.expanded .chevron { transform: rotate(180deg); color: var(--accent); }
+
+  @media (max-width: 640px) {
+    main { padding: 1.5rem 1rem; }
+    header { padding: 2rem 1rem 1.5rem; }
+    .detail-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">Goldman Sachs–Style Intelligence Brief · Feb 2026</div>
+  <h1>Aspen Dental<br><span>Trend Intelligence Brief</span></h1>
+  <p class="header-sub">A comprehensive analysis of macro forces, micro trends, regulatory shifts, and investment signals shaping the DSO sector — with "So What" implications for Aspen Dental Management, Inc.</p>
+  <div class="header-meta">
+    <span class="meta-pill">DSO / Dental Support</span>
+    <span class="meta-pill">1,000+ Practices · 45+ States</span>
+    <span class="meta-pill">Sector: Healthcare Services</span>
+    <span class="meta-pill">Updated: Q1 2026</span>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('macro')">Macro Trends</div>
+  <div class="tab" onclick="showTab('micro')">Micro Trends</div>
+  <div class="tab" onclick="showTab('tech')">Tech Disruptions</div>
+  <div class="tab" onclick="showTab('regulatory')">Regulatory</div>
+  <div class="tab" onclick="showTab('consumer')">Consumer Behavior</div>
+  <div class="tab" onclick="showTab('investment')">Investment Signals</div>
+  <div class="tab" onclick="showTab('sowhat')">So What</div>
+</div>
+
+<main>
+
+<!-- ==================== MACRO ==================== -->
+<div class="section active" id="macro">
+  <div class="section-title">Macro Trends</div>
+  <div class="section-desc">5 global forces shaping the DSO sector — click each to expand</div>
+  <div class="trend-grid">
+
+    <div class="trend-card" style="--card-accent:#00c2a8" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div>
+          <div class="trend-label">Economic</div>
+          <div class="trend-title">DSO Market Explosive Growth Trajectory</div>
+        </div>
+        <div class="impact-badge">9</div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">The US DSO market hit $44.7B in 2025 and is projected to reach $196.5B by 2034 — a 17.9% CAGR. Private equity continues to drive consolidation, attracted by the sector's recession-resistance and fragmented market structure.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="impact-bar-wrap">
+          <div class="impact-bar-label">Impact Rating: 9/10</div>
+          <div class="impact-bar"><div class="impact-bar-fill" style="width:90%"></div></div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-box">
+            <div class="detail-box-label">Timeline</div>
+            <div class="detail-box-value"><span class="timeline-chip">0–1yr ✓</span><span class="timeline-chip mid">1–3yr ✓</span><span class="timeline-chip long">3–5yr ✓</span></div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-box-label">Key Stat</div>
+            <div class="detail-box-value highlight">17.9% CAGR through 2034</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-box-label">Aspen Opportunity</div>
+            <div class="detail-box-value">Scale advantage deepens as the market grows. Aspen's 1,000+ practices give it negotiating leverage and brand recognition smaller DSOs can't match.</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-box-label">Risk</div>
+            <div class="detail-box-value risk">PE-backed competitors acquiring rapidly. Heartland Dental, MB2, Pacific Dental all scaling aggressively.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trend-card" style="--card-accent:#f5a623" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div>
+          <div class="trend-label">Social / Demographic</div>
+          <div class="trend-title">Aging Population & Rising Oral Health Demand</div>
+        </div>
+        <div class="impact-badge" style="border-color:#f5a623;color:#f5a623">8</div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">Dental care services grow 4.5% annually through 2030. An aging US population drives demand for implants, dentures, and complex restorative procedures — Aspen's core service strengths.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="impact-bar-wrap">
+          <div class="impact-bar-label">Impact Rating: 8/10</div>
+          <div class="impact-bar"><div class="impact-bar-fill" style="width:80%;background:linear-gradient(90deg,#f5a623,#ffd060)"></div></div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-box">
+            <div class="detail-box-label">Timeline</div>
+            <div class="detail-box-value"><span class="timeline-chip">0–1yr ✓</span><span class="timeline-chip long">3–5yr ✓</span></div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-box-label">Aspen Opportunity</div>
+            <div class="detail-box-value highlight">Expand full-arch implant and denture services. Market to 65+ demographic via Medicare Advantage partnerships.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trend-card" style="--card-accent:#00b4d8" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div>
+          <div class="trend-label">Technological</div>
+          <div class="trend-title">AI & Digital Transformation Reshaping Care Delivery</div>
+        </div>
+        <div class="impact-badge" style="border-color:#00b4d8;color:#00b4d8">9</div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">AI-powered diagnostics, 3D printing for same-day restorations, cloud-based practice management, and telehealth are compressing workflows while improving outcomes. DSOs that invest early gain sustainable operational moats.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="impact-bar-wrap">
+          <div class="impact-bar-label">Impact Rating: 9/10</div>
+          <div class="impact-bar"><div class="impact-bar-fill" style="width:90%;background:linear-gradient(90deg,#00b4d8,#00e8c8)"></div></div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-box">
+            <div class="detail-box-label">Aspen Opportunity</div>
+            <div class="detail-box-value highlight">Aspen launched a mobile app in March 2025 for virtual consults & scheduling — early mover advantage in telehealth.</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-box-label">Risk</div>
+            <div class="detail-box-value risk">Integration complexity across 1,000+ practices. Legacy systems create friction for uniform tech rollouts.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trend-card" style="--card-accent:#e8445a" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div>
+          <div class="trend-label">Regulatory</div>
+          <div class="trend-title">Insurance Reform Wave Reshaping Payer Dynamics</div>
+        </div>
+        <div class="impact-badge" style="border-color:#e8445a;color:#e8445a">8</div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">37 dental insurance reform laws passed in 2025 across 18 states. Dental loss ratios, virtual credit card restrictions, and assignment-of-benefits protection are rebalancing power from insurers to providers.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="impact-bar-wrap">
+          <div class="impact-bar-label">Impact Rating: 8/10</div>
+          <div class="impact-bar"><div class="impact-bar-fill" style="width:80%;background:linear-gradient(90deg,#e8445a,#ff8a8a)"></div></div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-box">
+            <div class="detail-box-label">Opportunity</div>
+            <div class="detail-box-value highlight">Reform stabilizes revenue cycle. Aspen's centralized billing team can capture improved AOB and VCC efficiencies across all markets simultaneously.</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-box-label">Timeline</div>
+            <div class="detail-box-value"><span class="timeline-chip">0–1yr ✓</span><span class="timeline-chip mid">1–3yr ✓</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trend-card" style="--card-accent:#9b80e8" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div>
+          <div class="trend-label">Economic / Workforce</div>
+          <div class="trend-title">Structural Staffing Shortage — The Hygienist Crisis</div>
+        </div>
+        <div class="impact-badge" style="border-color:#9b80e8;color:#9b80e8">8</div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">91% of practices struggle to hire hygienists. Wages have risen 20% since 2000. Hygienists increasingly pursue gig arrangements across multiple practices. Rising overhead costs compress DSO margins industry-wide.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="impact-bar-wrap">
+          <div class="impact-bar-label">Impact Rating: 8/10</div>
+          <div class="impact-bar"><div class="impact-bar-fill" style="width:80%;background:linear-gradient(90deg,#9b80e8,#c5b4ff)"></div></div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-box">
+            <div class="detail-box-label">Aspen Opportunity</div>
+            <div class="detail-box-value highlight">At scale, Aspen can offer superior benefits, training (like Heartland's University model), and career paths that independent practices cannot compete with.</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-box-label">Risk</div>
+            <div class="detail-box-value risk">Gig hygiene model increases scheduling unpredictability. Longer patient wait times risk NPS and patient retention.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== MICRO ==================== -->
+<div class="section" id="micro">
+  <div class="section-title">Micro Trends</div>
+  <div class="section-desc">7 emerging patterns within the DSO sector — last 12 months</div>
+  <div class="trend-grid">
+
+    <div class="trend-card" style="--card-accent:#00c2a8" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div><div class="trend-label">Revenue Model</div><div class="trend-title">Membership Plans as Core Revenue Infrastructure</div></div>
+        <div class="impact-badge">9</div><span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">DSOs are deploying in-house dental membership plans not as marketing add-ons but as predictable recurring revenue streams — reducing insurance volatility and improving patient retention.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="detail-row">
+          <div class="detail-box"><div class="detail-box-label">Aspen Action</div><div class="detail-box-value highlight">Accelerate Aspen Dental membership plan rollout. Bundle preventive care + loyalty discounts to reduce the 42% average case completion rate gap.</div></div>
+          <div class="detail-box"><div class="detail-box-label">Timeline</div><div class="detail-box-value"><span class="timeline-chip">0–1yr ✓</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trend-card" style="--card-accent:#f5a623" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div><div class="trend-label">Patient Access</div><div class="trend-title">Digital-First Patient Acquisition & Engagement</div></div>
+        <div class="impact-badge" style="border-color:#f5a623;color:#f5a623">8</div><span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">Patients demand text, web chat, and online booking. AI-powered engagement tools — personalized reminders, follow-ups, and treatment recommendations — are filling schedules and improving retention.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="detail-row">
+          <div class="detail-box"><div class="detail-box-label">Aspen Action</div><div class="detail-box-value highlight">Leverage the March 2025 mobile app launch. Integrate AI scheduling (e.g., TrueLark-style) across all 1,000+ practices for maximum chair-time optimization.</div></div>
+          <div class="detail-box"><div class="detail-box-label">Timeline</div><div class="detail-box-value"><span class="timeline-chip">0–1yr ✓</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trend-card" style="--card-accent:#00b4d8" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div><div class="trend-label">Clinical Innovation</div><div class="trend-title">Specialty & Cosmetic Service Line Expansion</div></div>
+        <div class="impact-badge" style="border-color:#00b4d8;color:#00b4d8">8</div><span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">Patient demand for cosmetic dentistry and specialty services (implants, orthodontics, oral surgery) is surging. DSOs are well-positioned with centralized marketing, in-house labs, and bundled pricing.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="detail-row">
+          <div class="detail-box"><div class="detail-box-label">Recent Signal</div><div class="detail-box-value warn">Aspen Dental + Forward Science launched PerioStōm — a non-drug gum disease treatment — across the network. Strong example of clinical differentiation at scale.</div></div>
+          <div class="detail-box"><div class="detail-box-label">Aspen Action</div><div class="detail-box-value highlight">Invest in full-arch implant centers and orthodontic/aligner programs. Higher case values + predictable cosmetic demand.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trend-card" style="--card-accent:#9b80e8" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div><div class="trend-label">M&A / Consolidation</div><div class="trend-title">Mid-Sized Platform Acquisitions Replacing Small Tuck-ins</div></div>
+        <div class="impact-badge" style="border-color:#9b80e8;color:#9b80e8">7</div><span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">Well-capitalized DSOs are shifting from single-practice acquisitions to mid-sized platforms (25–70 clinics). Heartland's acquisition of Smile Design Dentistry (~60 clinics) signals this shift.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="detail-row">
+          <div class="detail-box"><div class="detail-box-label">Aspen Action</div><div class="detail-box-value highlight">Evaluate mid-market DSO platforms as acquisition targets in geographies with low Aspen penetration. 45+ states but depth within each state varies.</div></div>
+          <div class="detail-box"><div class="detail-box-label">Timeline</div><div class="detail-box-value"><span class="timeline-chip mid">1–3yr ✓</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trend-card" style="--card-accent:#e8445a" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div><div class="trend-label">Workforce</div><div class="trend-title">Corporate Training Programs as Retention Strategy</div></div>
+        <div class="impact-badge" style="border-color:#e8445a;color:#e8445a">7</div><span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">Heartland Dental launched Heartland Dental University in Jan 2025, a formal training program for affiliated dentists. Structured career development is emerging as a key DSO differentiator for recruiting and retention.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="detail-row">
+          <div class="detail-box"><div class="detail-box-label">Aspen Action</div><div class="detail-box-value highlight">Build or expand an "Aspen Academy" — a branded training and leadership program for affiliated dentists. Positions Aspen as the career destination of choice.</div></div>
+          <div class="detail-box"><div class="detail-box-label">Timeline</div><div class="detail-box-value"><span class="timeline-chip">0–1yr ✓</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trend-card" style="--card-accent:#00c2a8" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div><div class="trend-label">Payer Strategy</div><div class="trend-title">Insurance Reimbursement Compression Intensifies</div></div>
+        <div class="impact-badge">8</div><span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">Reimbursement rates fall below 50% of dentist charges and 60% of private insurance in most states. Rising overhead costs are squeezing margins. DSOs are diversifying to reduce insurance dependence.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="detail-row">
+          <div class="detail-box"><div class="detail-box-label">Aspen Action</div><div class="detail-box-value highlight">Grow out-of-pocket and membership revenue. Target 20–30% non-insurance revenue mix across the network within 3 years.</div></div>
+          <div class="detail-box"><div class="detail-box-label">Risk</div><div class="detail-box-value risk">ACA subsidy uncertainty in 2026 could reduce patient purchasing power, increasing delinquencies.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trend-card" style="--card-accent:#f5a623" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div><div class="trend-label">Cybersecurity</div><div class="trend-title">Data Breach Litigation Escalating Across Dental Networks</div></div>
+        <div class="impact-badge" style="border-color:#f5a623;color:#f5a623">7</div><span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">First Choice Dental settled a ransomware class action in 2025 for $1.225M after exposing 159,000 patient records. Dental networks are prime targets given sensitive health + financial data at scale.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="detail-row">
+          <div class="detail-box"><div class="detail-box-label">Aspen Risk</div><div class="detail-box-value risk">1,000+ practices = 1,000+ potential entry points. A breach at Aspen's scale could expose millions of patient records and trigger major litigation.</div></div>
+          <div class="detail-box"><div class="detail-box-label">Action</div><div class="detail-box-value highlight">Invest in centralized SOC, zero-trust architecture, and mandatory HIPAA training. Insurance rider for cyber liability is essential.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== TECH ==================== -->
+<div class="section" id="tech">
+  <div class="section-title">Technology Disruptions</div>
+  <div class="section-desc">New tech changing the game — and when it hits mainstream</div>
+  <div class="trend-grid">
+
+    <div class="trend-card" style="--card-accent:#00c2a8" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div><div class="trend-label">Clinical AI · Mainstream: Now</div><div class="trend-title">AI-Powered Diagnostic Imaging</div></div>
+        <div class="impact-badge">9</div><span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">AI now detects cavities, gum disease, and oral cancers faster and more accurately from X-rays and CT scans. Reduces clinical errors and accelerates diagnoses. Already in active deployment across leading DSOs.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="detail-row">
+          <div class="detail-box"><div class="detail-box-label">Aspen Action</div><div class="detail-box-value highlight">Standardize AI imaging across all practices. Uniform diagnostic quality improves case acceptance and defensibility of clinical decisions.</div></div>
+          <div class="detail-box"><div class="detail-box-label">Timeline</div><div class="detail-box-value"><span class="timeline-chip">Deploy Now</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trend-card" style="--card-accent:#f5a623" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div><div class="trend-label">Workflow AI · Mainstream: Now–2yr</div><div class="trend-title">AI Scheduling, Reminders & Front Office Automation</div></div>
+        <div class="impact-badge" style="border-color:#f5a623;color:#f5a623">8</div><span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">AI virtual assistants are handling scheduling, appointment reminders, and patient follow-ups — reducing front office labor costs and eliminating scheduling gaps. Directly tied to chair-time utilization.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="detail-row">
+          <div class="detail-box"><div class="detail-box-label">Aspen Action</div><div class="detail-box-value highlight">Roll out AI scheduling platform network-wide. Even a 5% improvement in chair utilization across 1,000+ practices = significant revenue uplift.</div></div>
+          <div class="detail-box"><div class="detail-box-label">Timeline</div><div class="detail-box-value"><span class="timeline-chip">0–1yr ✓</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trend-card" style="--card-accent:#00b4d8" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div><div class="trend-label">Manufacturing · Mainstream: 1–3yr</div><div class="trend-title">In-Office 3D Printing & CAD/CAM Same-Day Restorations</div></div>
+        <div class="impact-badge" style="border-color:#00b4d8;color:#00b4d8">8</div><span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">3D printing allows same-day crowns, bridges, and aligners, eliminating lab costs and return visits. Reduces wait times and dramatically improves patient experience. High upfront cost but strong ROI at DSO scale.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="detail-row">
+          <div class="detail-box"><div class="detail-box-label">Aspen Action</div><div class="detail-box-value highlight">Pilot in-office CAD/CAM in high-volume urban practices first, then scale. Centralized procurement reduces per-unit hardware costs.</div></div>
+          <div class="detail-box"><div class="detail-box-label">Timeline</div><div class="detail-box-value"><span class="timeline-chip mid">1–3yr rollout</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trend-card" style="--card-accent:#9b80e8" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div><div class="trend-label">Care Access · Mainstream: Now</div><div class="trend-title">Telehealth & Virtual-First Dental Consultations</div></div>
+        <div class="impact-badge" style="border-color:#9b80e8;color:#9b80e8">7</div><span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">Tele-dentistry is expanding access to care, reducing staff burnout, and enabling rural patient acquisition. Aspen already launched a mobile app with virtual consultation capabilities in March 2025.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="detail-row">
+          <div class="detail-box"><div class="detail-box-label">Competitive Edge</div><div class="detail-box-value highlight">Aspen is ahead of most peers here. Drive patient acquisition in underserved rural markets via virtual-first entry, then convert to in-person.</div></div>
+          <div class="detail-box"><div class="detail-box-label">Note</div><div class="detail-box-value warn">Texas HB 1052 (2025) expanded cross-state telehealth — monitor similar laws in Aspen's 45+ markets.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trend-card" style="--card-accent:#e8445a" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div><div class="trend-label">Insurance Tech · Mainstream: 1–3yr</div><div class="trend-title">AI in Claims Adjudication — A Double-Edged Sword</div></div>
+        <div class="impact-badge" style="border-color:#e8445a;color:#e8445a">7</div><span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">20 states introduced AI oversight legislation for insurance claim decisions in 2025, with Arizona and Maryland enacting laws. AI-driven claim denials are rising. DSOs with strong billing infrastructure are better insulated.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="detail-row">
+          <div class="detail-box"><div class="detail-box-label">Risk</div><div class="detail-box-value risk">Algorithmic claim denials at Aspen's volume could create massive A/R exposure without robust appeal workflows.</div></div>
+          <div class="detail-box"><div class="detail-box-label">Aspen Action</div><div class="detail-box-value highlight">Invest in RCM platform with AI-powered claims analytics (e.g., IrisMed-style) to preempt denials and accelerate appeal resolution.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== REGULATORY ==================== -->
+<div class="section" id="regulatory">
+  <div class="section-title">Regulatory Shifts</div>
+  <div class="section-desc">Legislation and policy changes to watch in 2025–2026</div>
+  <div style="background:var(--card);border:1px solid rgba(255,255,255,0.07);border-radius:12px;overflow:hidden;margin-bottom:1.5rem;">
+    <table class="reg-table">
+      <thead>
+        <tr>
+          <th>Issue</th>
+          <th>Status</th>
+          <th>Impact on Aspen</th>
+          <th>Rating</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:#fff">Dental Loss Ratios (DLR)</strong><br><span style="color:var(--text-dim);font-size:12px">15 states filed DLR bills in 2025; MA & ND enacted. AL, WV active in 2026.</span></td>
+          <td><span class="status-pill status-active">Active</span></td>
+          <td style="font-size:13px;color:var(--text)">Insurers must spend more premiums on care — raises reimbursement floor. Positive for Aspen's revenue cycle.</td>
+          <td><strong style="color:#00c2a8">8/10</strong></td>
+        </tr>
+        <tr>
+          <td><strong style="color:#fff">Assignment of Benefits (AOB) Reform</strong><br><span style="color:var(--text-dim);font-size:12px">IL, KY, NV enacted in 2025. Insurers must pay dentists directly.</span></td>
+          <td><span class="status-pill status-enacted">Enacted</span></td>
+          <td style="font-size:13px;color:var(--text)">Reduces payment delays and financial strain. Aspen's centralized billing captures benefit immediately across markets.</td>
+          <td><strong style="color:#00c2a8">8/10</strong></td>
+        </tr>
+        <tr>
+          <td><strong style="color:#fff">Virtual Credit Card (VCC) Restrictions</strong><br><span style="color:var(--text-dim);font-size:12px">New 2025 laws prevent insurers from mandating VCC payments.</span></td>
+          <td><span class="status-pill status-enacted">Enacted</span></td>
+          <td style="font-size:13px;color:var(--text)">Eliminates hidden processing fees on insurance payments. Direct bottom-line improvement.</td>
+          <td><strong style="color:#f5a623">7/10</strong></td>
+        </tr>
+        <tr>
+          <td><strong style="color:#fff">AI Claims Adjudication Oversight</strong><br><span style="color:var(--text-dim);font-size:12px">20 states introduced AI claim oversight bills. AZ, MD enacted in 2025.</span></td>
+          <td><span class="status-pill status-active">Active</span></td>
+          <td style="font-size:13px;color:var(--text)">Protects against algorithmic claim denials. Requires Aspen's billing team to document AI-based denial appeals.</td>
+          <td><strong style="color:#f5a623">7/10</strong></td>
+        </tr>
+        <tr>
+          <td><strong style="color:#fff">CDT Code Updates 2026</strong><br><span style="color:var(--text-dim);font-size:12px">31 additions, 14 revisions, 6 deletions effective Jan 1, 2026.</span></td>
+          <td><span class="status-pill status-enacted">In Effect</span></td>
+          <td style="font-size:13px;color:var(--text)">Clean claim submission across 1,000+ practices requires rapid CDT 2026 training. Risk of early-year denials if not updated.</td>
+          <td><strong style="color:#e8445a">8/10</strong></td>
+        </tr>
+        <tr>
+          <td><strong style="color:#fff">CMS Medical-Dental Integration Rules</strong><br><span style="color:var(--text-dim);font-size:12px">New 2025 guidance for medically necessary dental billing tied to ICD-10 codes.</span></td>
+          <td><span class="status-pill status-enacted">Enacted</span></td>
+          <td style="font-size:13px;color:var(--text)">Expands billing opportunity for dental care tied to oncology, cardiac care, and chronic disease — higher-value claims if documented correctly.</td>
+          <td><strong style="color:#00c2a8">8/10</strong></td>
+        </tr>
+        <tr>
+          <td><strong style="color:#fff">Cybersecurity / HIPAA Enforcement</strong><br><span style="color:var(--text-dim);font-size:12px">Ransomware litigation rising. First Choice Dental settled for $1.225M in 2025.</span></td>
+          <td><span class="status-pill status-watch">Watch</span></td>
+          <td style="font-size:13px;color:var(--text)">Aspen's network scale = high-value target. A breach could expose millions of records and trigger multi-million dollar liability.</td>
+          <td><strong style="color:#e8445a">9/10</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== CONSUMER ==================== -->
+<div class="section" id="consumer">
+  <div class="section-title">Consumer Behavior Changes</div>
+  <div class="section-desc">How patient preferences are evolving in 2025–2026</div>
+  <div class="trend-grid">
+
+    <div class="trend-card" style="--card-accent:#00c2a8" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div><div class="trend-label">Access & Convenience</div><div class="trend-title">Patients Demand Digital-First, On-Demand Booking</div></div>
+        <div class="impact-badge">9</div><span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">Patients expect to book appointments as easily as buying movie tickets online. Text, web chat, and app-based scheduling are now baseline expectations — not differentiators. Practices that lag lose new patients to competitors.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="detail-row">
+          <div class="detail-box"><div class="detail-box-label">Aspen Action</div><div class="detail-box-value highlight">Maximize adoption of the 2025 Aspen app. Market it actively — "Book in 60 seconds" messaging. Measure booking conversion rates per market.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trend-card" style="--card-accent:#f5a623" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div><div class="trend-label">Affordability</div><div class="trend-title">Economic Sensitivity Driving Case Acceptance Challenges</div></div>
+        <div class="impact-badge" style="border-color:#f5a623;color:#f5a623">8</div><span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">Average case completion rate is just 42% despite 40–70% case acceptance. Cost, urgency, and patient understanding are the top barriers. Flexible payment and membership plans directly address this gap.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="detail-row">
+          <div class="detail-box"><div class="detail-box-label">Aspen Action</div><div class="detail-box-value highlight">Promote CareCredit, in-house payment plans, and membership options prominently at point of treatment planning. A 10-point lift in case completion = major revenue impact at scale.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trend-card" style="--card-accent:#00b4d8" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div><div class="trend-label">Trust & Transparency</div><div class="trend-title">Online Reputation as Primary Acquisition Channel</div></div>
+        <div class="impact-badge" style="border-color:#00b4d8;color:#00b4d8">8</div><span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">Positive online reviews and brand-driven advertising are key patient acquisition drivers, particularly for cosmetic and implant services. Patients research dentists the way they research restaurants.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="detail-row">
+          <div class="detail-box"><div class="detail-box-label">Aspen Action</div><div class="detail-box-value highlight">Systematize review generation post-visit via the app. Target 4.5+ star average across all 1,000+ locations. Reputation is now a local SEO ranking factor.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trend-card" style="--card-accent:#9b80e8" onclick="toggleCard(this)">
+      <div class="trend-header">
+        <div><div class="trend-label">Prevention Focus</div><div class="trend-title">Growing Demand for Preventive & Wellness-Oriented Care</div></div>
+        <div class="impact-badge" style="border-color:#9b80e8;color:#9b80e8">7</div><span class="chevron">▾</span>
+      </div>
+      <div class="trend-summary">Patients increasingly view oral health as integrated with overall wellness. Demand for preventive cleanings, whitening, and early intervention is growing — especially among younger demographics.</div>
+      <div class="expand-hint">▸ CLICK TO EXPAND</div>
+      <div class="trend-detail">
+        <div class="detail-row">
+          <div class="detail-box"><div class="detail-box-label">Aspen Action</div><div class="detail-box-value highlight">Position Aspen membership plans around preventive value. "Your dental wellness plan" messaging resonates with health-conscious consumers.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== INVESTMENT ==================== -->
+<div class="section" id="investment">
+  <div class="section-title">Investment Signals</div>
+  <div class="section-desc">Where smart money is flowing in the dental sector</div>
+  <div class="signal-grid">
+    <div class="signal-card">
+      <div class="signal-icon">🏥</div>
+      <div class="signal-title">PE Consolidation Accelerating</div>
+      <div class="signal-text">Well-capitalized DSOs pursuing mid-market platforms (25–70 clinics). Heartland acquired Smile Design Dentistry (~60 clinics). Vista Equity invested in dental procurement platform Dentira (Dec 2025).</div>
+    </div>
+    <div class="signal-card">
+      <div class="signal-icon">🤖</div>
+      <div class="signal-title">AI & RCM Tech Investment</div>
+      <div class="signal-text">Strong VC/PE activity in dental AI diagnostics and revenue cycle management platforms. AI claims analytics (IrisMed, Patient Prism) attracting healthcare-focused capital. Planet DDS launched DentalOS AI in 2025.</div>
+    </div>
+    <div class="signal-card">
+      <div class="signal-icon">📱</div>
+      <div class="signal-title">Digital Patient Engagement</div>
+      <div class="signal-text">Patient communication and scheduling automation startups seeing significant investment. AI-powered front-office automation is the fastest-growing tech category in dental.</div>
+    </div>
+    <div class="signal-card">
+      <div class="signal-icon">🦷</div>
+      <div class="signal-title">Specialty DSO Platforms</div>
+      <div class="signal-text">Reveal Dental Partners launched targeting the dental implant market. US Oral Surgery Management expanding across 6 states. Specialty sub-segments (oral surgery, ortho, implants) attracting dedicated capital.</div>
+    </div>
+    <div class="signal-card">
+      <div class="signal-icon">💊</div>
+      <div class="signal-title">Medical-Dental Integration</div>
+      <div class="signal-text">Emerging investment in platforms linking dental and medical records/billing. CMS's 2025 rules expanding ICD-10 medical billing for dental procedures creates new revenue unlock. Aspen's PerioStōm launch aligns with this trend.</div>
+    </div>
+    <div class="signal-card">
+      <div class="signal-icon">📋</div>
+      <div class="signal-title">Membership & Subscription Infrastructure</div>
+      <div class="signal-text">Recurring revenue platforms for dental practices attracting growth equity. Predictable cash flow is increasingly the valuation driver — reducing insurance dependency commands premium multiples.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SO WHAT ==================== -->
+<div class="section" id="sowhat">
+  <div class="section-title">"So What" Analysis</div>
+  <div class="section-desc">What each trend means — and what Aspen Dental should do about it</div>
+  <ul class="sowhat-list">
+    <li>
+      <div class="sowhat-num">1</div>
+      <div class="sowhat-content">
+        <strong>Double down on your scale advantage — before competitors close the gap.</strong>
+        Aspen's 1,000+ practices and 45-state footprint is the most powerful competitive asset in the sector. Use it aggressively: centralized AI-powered scheduling, bulk technology procurement, and enterprise-wide compliance rollouts are areas where Aspen can move faster and cheaper than any mid-market DSO.
+      </div>
+    </li>
+    <li>
+      <div class="sowhat-num">2</div>
+      <div class="sowhat-content">
+        <strong>Build a membership plan into every practice — it's now a revenue infrastructure imperative.</strong>
+        Insurance reimbursement is compressing while overhead rises. A well-designed in-house membership plan drives predictable revenue, improves patient retention, and reduces insurer dependency. The target: 20–30% non-insurance revenue mix within 3 years.
+      </div>
+    </li>
+    <li>
+      <div class="sowhat-num">3</div>
+      <div class="sowhat-content">
+        <strong>Make the Aspen mobile app the centerpiece of your patient acquisition strategy.</strong>
+        The March 2025 app launch gives Aspen a first-mover advantage in DSO telehealth. Invest in marketing it aggressively. Digital-first patients are the fastest-growing demographic — and they will choose the practice with the best digital experience, not the closest one.
+      </div>
+    </li>
+    <li>
+      <div class="sowhat-num">4</div>
+      <div class="sowhat-content">
+        <strong>Treat the 2025–2026 regulatory wave as a revenue opportunity, not just a compliance burden.</strong>
+        AOB reform, VCC restrictions, and DLR legislation collectively improve Aspen's billing environment. The DSOs that update their payer contracts, retrain billing staff, and capture new ICD-10 medical-dental billing opportunities first will realize a meaningful EBITDA lift.
+      </div>
+    </li>
+    <li>
+      <div class="sowhat-num">5</div>
+      <div class="sowhat-content">
+        <strong>Invest in cybersecurity proportional to your network size — it's now existential.</strong>
+        A breach at Aspen's scale would expose millions of patient records and trigger litigation that could dwarf First Choice Dental's $1.225M settlement by orders of magnitude. A centralized security operations center and zero-trust architecture should be a board-level priority.
+      </div>
+    </li>
+    <li>
+      <div class="sowhat-num">6</div>
+      <div class="sowhat-content">
+        <strong>Win the workforce war by making Aspen the best career destination in dentistry.</strong>
+        With 91% of practices struggling to hire hygienists and rising gig-economy workforce expectations, the DSOs that offer the best benefits, training (an "Aspen Academy"), and career development pathways will fill chairs — and the ones that don't will lose revenue to scheduling gaps.
+      </div>
+    </li>
+    <li>
+      <div class="sowhat-num">7</div>
+      <div class="sowhat-content">
+        <strong>Prioritize closing the case completion gap — it's the biggest hidden revenue lever.</strong>
+        The industry's average case completion rate is just 42%. At 1,000+ practices, even a 5–10 point improvement in case completion through better patient financing, clearer treatment planning communication, and proactive follow-up would generate substantial incremental revenue with zero additional patient acquisition cost.
+      </div>
+    </li>
+  </ul>
+</div>
+
+</main>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleCard(card) {
+    card.classList.toggle('expanded');
+  }
+
+  // Animate impact bars when they come into view
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.impact-bar-fill').forEach(bar => {
+          bar.style.width = bar.style.width; // trigger reflow
+        });
+      }
+    });
+  });
+  document.querySelectorAll('.trend-card').forEach(c => observer.observe(c));
+</script>
+</body>
+</html>
